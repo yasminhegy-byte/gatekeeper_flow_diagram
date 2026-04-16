@@ -12,6 +12,8 @@ jobs:
   linter:
     name: Lint Code
     runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -37,6 +39,8 @@ jobs:
     name: Train Model (GPU)
     needs: linter
     runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     # Gatekeeper conditions:
     # 1. linter must pass (already ensured by "needs: linter")
     # 2. Must be on main branch
