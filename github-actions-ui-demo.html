@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Actions - Skipped Job Demo</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 24px;
+        }
+        h1, h2 {
+            color: #58a6ff;
+            border-bottom: 1px solid #30363d;
+            padding-bottom: 10px;
+        }
+        .workflow-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #30363d;
+        }
+        .status-badge {
+            padding: 8px 12px;
+            border-radius: 24px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+        .status-success {
+            background-color: #238636;
+            color: #0d1117;
+        }
+        .workflow-info {
+            flex: 1;
+        }
+        .workflow-info h2 {
+            border: none;
+            padding: 0;
+            margin: 0;
+        }
+        .workflow-meta {
+            display: flex;
+            gap: 32px;
+            margin-top: 10px;
+            font-size: 13px;
+            color: #8b949e;
+        }
+        .job-section {
+            margin-top: 24px;
+        }
+        .job-item {
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .job-status {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .job-passed {
+            background-color: #238636;
+            color: white;
+        }
+        .job-skipped {
+            background-color: #6e7681;
+            color: white;
+        }
+        .job-details {
+            flex: 1;
+        }
+        .job-name {
+            font-weight: 600;
+            color: #c9d1d9;
+            margin-bottom: 4px;
+        }
+        .job-description {
+            font-size: 13px;
+            color: #8b949e;
+        }
+        .timing {
+            text-align: right;
+            font-size: 13px;
+            color: #8b949e;
+        }
+        .skip-reason {
+            background-color: #161b22;
+            border-left: 3px solid #d29922;
+            padding: 12px;
+            margin-left: 40px;
+            margin-top: 8px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #d29922;
+            font-family: "Monaco", "Menlo", "Ubuntu Mono", monospace;
+        }
+        .code-block {
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 12px;
+            font-family: "Monaco", "Menlo", "Ubuntu Mono", monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            margin: 12px 0;
+        }
+        .annotation {
+            margin-top: 20px;
+            padding: 16px;
+            background-color: #1c2128;
+            border-left: 4px solid #58a6ff;
+            border-radius: 6px;
+        }
+        .annotation-title {
+            color: #58a6ff;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .commit-info {
+            background-color: #0d1117;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 12px;
+            border: 1px solid #30363d;
+            font-size: 13px;
+        }
+        .commit-message {
+            color: #c9d1d9;
+            font-family: "Monaco", monospace;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 GitHub Actions UI - Skipped Training Job Demo</h1>
+        
+        <div class="workflow-header">
+            <div class="status-badge status-success">✓ Completed</div>
+            <div class="workflow-info">
+                <h2>ML Pipeline with Gatekeeper</h2>
+                <div class="workflow-meta">
+                    <div>Branch: <strong>main</strong></div>
+                    <div>Commit: <strong>abc1234 (5 minutes ago)</strong></div>
+                    <div>Author: <strong>Developer</strong></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="commit-info">
+            <div><strong>Commit Message:</strong></div>
+            <div class="commit-message">"Update model configuration"</div>
+        </div>
+
+        <div class="annotation">
+            <div class="annotation-title">⚠️ Key Observation</div>
+            The train job is SKIPPED because the commit message does NOT contain the required <code>[run-train]</code> keyword. This demonstrates the gatekeeper logic preventing unnecessary GPU allocation.
+        </div>
+
+        <div class="job-section">
+            <h2>Jobs</h2>
+            
+            <div class="job-item">
+                <div class="job-status job-passed">✓</div>
+                <div class="job-details">
+                    <div class="job-name">linter</div>
+                    <div class="job-description">Lint Code — All checks passed</div>
+                </div>
+                <div class="timing">Completed in 28s</div>
+            </div>
+
+            <div class="job-item">
+                <div class="job-status job-skipped">⊘</div>
+                <div class="job-details">
+                    <div class="job-name">train</div>
+                    <div class="job-description">Train Model (GPU) — Skipped</div>
+                    <div class="skip-reason">
+                        Skip reason: This job was skipped because the condition 'contains(github.event.head_commit.message, '[run-train]')' did not evaluate to true
+                    </div>
+                </div>
+                <div class="timing">Skipped</div>
+            </div>
+        </div>
+
+        <div class="annotation">
+            <div class="annotation-title">📋 Gatekeeper Conditions (AND Logic)</div>
+            <div style="margin-top: 12px;">
+                <div style="margin-bottom: 8px;">
+                    <span style="color: #238636;">✓</span> <strong>Condition 1: Linter Pass</strong>
+                    — The linter job must succeed first
+                </div>
+                <div style="margin-bottom: 8px;">
+                    <span style="color: #238636;">✓</span> <strong>Condition 2: Main Branch</strong>
+                    — Push must be to 'main' branch (not feature branches)
+                </div>
+                <div style="margin-bottom: 8px;">
+                    <span style="color: #d29922;">✗</span> <strong>Condition 3: [run-train] Keyword</strong>
+                    — Commit message must contain '[run-train]'
+                </div>
+                <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #30363d; color: #8b949e;">
+                    Result: Conditions 1 & 2 ✓, Condition 3 ✗ → Job is SKIPPED
+                </div>
+            </div>
+        </div>
+
+        <h2>Workflow Definition</h2>
+        <p>The gatekeeper logic is implemented using this condition:</p>
+        <div class="code-block">
+train:
+  name: Train Model (GPU)
+  needs: linter
+  if: |
+    github.ref == 'refs/heads/main' &&
+    contains(github.event.head_commit.message, '[run-train]')
+        </div>
+
+        <h2>How to Trigger the Training Job</h2>
+        <p>To avoid skipping the job and actually run the expensive GPU training, include <code>[run-train]</code> in the commit message:</p>
+        <div class="code-block">
+git commit -m "Update model configuration [run-train]"
+git push origin main
+        </div>
+
+        <div class="annotation" style="border-left-color: #58a6ff;">
+            <div class="annotation-title">💡 Cost Optimization Benefit</div>
+            <p>This configuration prevents unnecessary GPU allocation. With this gatekeeper:</p>
+            <ul>
+                <li><strong>No wasted compute:</strong> GPU jobs only run with explicit intent</li>
+                <li><strong>Quality gates:</strong> Broken code never reaches expensive jobs</li>
+                <li><strong>Cost predictability:</strong> Developers control when expensive jobs run</li>
+                <li><strong>Debugging artifacts:</strong> Failed runs upload logs for analysis</li>
+            </ul>
+        </div>
+
+        <h2>What Happens on Failure</h2>
+        <p>If the train job executes and fails:</p>
+        <div class="code-block">
+✗ Failure detected
+↓
+- Uploads error_logs.txt artifact automatically
+- Developers can download logs without re-running GPU job
+- Cleanup step (always) runs to free resources
+        </div>
+
+        <div class="annotation" style="border-left-color: #238636;">
+            <div class="annotation-title">✓ Pipeline Complete</div>
+            <p>This workflow successfully demonstrates:</p>
+            <ul>
+                <li>✓ Conditional job execution with multiple conditions</li>
+                <li>✓ Job dependency (linter must pass)</li>
+                <li>✓ Branch protection (main only)</li>
+                <li>✓ Intent keyword checking ([run-train])</li>
+                <li>✓ Failure artifact handling</li>
+                <li>✓ Always-run cleanup step</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
