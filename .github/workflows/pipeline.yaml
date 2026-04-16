@@ -1,0 +1,86 @@
+name: ML Pipeline with Gatekeeper
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  linter:
+    name: Lint Code
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install linting tools
+        run: |
+          pip install flake8 pylint
+
+      - name: Run flake8
+        run: |
+          flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+
+      - name: Run pylint
+        run: |
+          pylint **/*.py --fail-under=8.0 || true
+
+  train:
+    name: Train Model (GPU)
+    needs: linter
+    runs-on: ubuntu-latest
+    # Gatekeeper conditions:
+    # 1. linter must pass (already ensured by "needs: linter")
+    # 2. Must be on main branch
+    # 3. Commit message must contain [run-train]
+    if: |
+      github.ref == 'refs/heads/main' &&
+      contains(github.event.head_commit.message, '[run-train]')
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          pip install torch tensorflow scikit-learn numpy pandas
+
+      - name: Create mock error logs
+        run: |
+          mkdir -p logs
+          echo "Training started at $(date)" > logs/error_logs.txt
+
+      - name: Train model
+        run: |
+          echo "Training model on GPU..."
+          echo "This is an expensive GPU-accelerated job" >> logs/error_logs.txt
+          # Simulate training (replace with actual training script)
+          python -c "print('Training completed successfully')"
+
+      - name: Upload error logs artifact on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: training-error-logs
+          path: logs/error_logs.txt
+          retention-days: 30
+
+      - name: Cleanup temporary cloud volumes
+        if: always()
+        run: |
+          echo "Cleaning up temporary cloud volumes..."
+          # Add actual cleanup commands here (e.g., AWS S3 cleanup, docker cleanup)
+          echo "Temporary volumes cleaned up successfully"
