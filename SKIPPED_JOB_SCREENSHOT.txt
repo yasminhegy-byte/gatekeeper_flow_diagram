@@ -1,0 +1,138 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                   GITHUB ACTIONS UI - SKIPPED JOB SCREENSHOT                  ║
+║                  (Visual representation of expected output)                    ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌─ Workflow Run Details ────────────────────────────────────────────────────────┐
+│                                                                               │
+│  ML Pipeline with Gatekeeper                                  ✓ COMPLETED    │
+│                                                                               │
+│  Branch:  main                                                              │
+│  Commit:  "Update model configuration" (abc1234 · 5 minutes ago)            │
+│  Author:  Developer                                                         │
+│  Triggered by: push event                                                   │
+│                                                                               │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Jobs ────────────────────────────────────────────────────────────────────────┐
+│                                                                               │
+│  ✓ linter                                                        [PASSED]    │
+│    Lint Code                                                  completed: 28s │
+│    ├─ Checkout code                                                         │
+│    ├─ Set up Python                                                         │
+│    ├─ Install linting tools                                                 │
+│    ├─ Run flake8                                                            │
+│    └─ Run pylint                                                            │
+│                                                                               │
+│  ⊘ train                                                        [SKIPPED]   │
+│    Train Model (GPU)                                           ~no runtime │
+│                                                                               │
+│    ⚠ Condition evaluation:                                                  │
+│    ├─ github.ref == 'refs/heads/main'                      ✓ TRUE          │
+│    └─ contains(github.event.head_commit.message, '[run-train]')  ✗ FALSE   │
+│                                                                               │
+│    Skip Reason:                                                             │
+│    ┌─────────────────────────────────────────────────────────────────────┐ │
+│    │ This job was skipped because the condition                         │ │
+│    │ 'contains(github.event.head_commit.message, '[run-train]')'        │ │
+│    │ did not evaluate to true.                                          │ │
+│    │                                                                     │ │
+│    │ The commit message "Update model configuration" does not           │ │
+│    │ contain the required keyword [run-train]                           │ │
+│    └─────────────────────────────────────────────────────────────────────┘ │
+│                                                                               │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Why was the job skipped? ────────────────────────────────────────────────────┐
+│                                                                               │
+│  The 'train' job has the following conditions in the workflow:               │
+│                                                                               │
+│  ┌────────────────────────────────────────────────────────────────────────┐ │
+│  │ Condition 1: Dependency Check                              ✓ PASSING │ │
+│  │ ────────────────────────────────────────────────────────────────────  │ │
+│  │ needs: linter                                                        │ │
+│  │ → The linter job successfully passed first                          │ │
+│  │                                                                     │ │
+│  └────────────────────────────────────────────────────────────────────────┘ │
+│                                                                               │
+│  ┌────────────────────────────────────────────────────────────────────────┐ │
+│  │ Condition 2: Branch Protection                            ✓ PASSING │ │
+│  │ ────────────────────────────────────────────────────────────────────  │ │
+│  │ if: github.ref == 'refs/heads/main'                                 │ │
+│  │ → This push was to main branch (required)                           │ │
+│  │                                                                     │ │
+│  └────────────────────────────────────────────────────────────────────────┘ │
+│                                                                               │
+│  ┌────────────────────────────────────────────────────────────────────────┐ │
+│  │ Condition 3: Manual Intent                                 ✗ FAILED  │ │
+│  │ ────────────────────────────────────────────────────────────────────  │ │
+│  │ if: contains(github.event.head_commit.message, '[run-train]')      │ │
+│  │ → Commit message does NOT contain the required keyword             │ │
+│  │                                                                     │ │
+│  │ Commit Message: "Update model configuration"                       │ │
+│  │ Required String: "[run-train]"                                     │ │
+│  │ Match Result: NOT FOUND ✗                                          │ │
+│  │                                                                     │ │
+│  └────────────────────────────────────────────────────────────────────────┘ │
+│                                                                               │
+│  GATEKEEPER RESULT: 2/3 conditions passed = JOB SKIPPED ⊘                   │
+│                                                                               │
+│  💡 This prevents expensive GPU allocation without explicit intent!          │
+│                                                                               │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+┌─ How to trigger the train job (next time) ────────────────────────────────────┐
+│                                                                               │
+│  To allow the training job to run, include [run-train] in the commit msg:    │
+│                                                                               │
+│  $ git commit -m "Update model configuration [run-train]"                    │
+│  $ git push origin main                                                      │
+│                                                                               │
+│  This will:                                                                 │
+│  ✓ Pass the dependency check (linter runs first)                            │
+│  ✓ Pass the branch check (you're on main)                                   │
+│  ✓ Pass the intent check (message contains [run-train])                     │
+│  → All conditions met → train job EXECUTES                                   │
+│                                                                               │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Artifacts ───────────────────────────────────────────────────────────────────┐
+│  No artifacts available (the train job was skipped)                          │
+│                                                                               │
+│  Note: If the train job HAD executed and failed:                            │
+│  • artifact: training-error-logs                                            │
+│    └─ error_logs.txt (30 day retention)                                     │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Workflow Run Summary ────────────────────────────────────────────────────────┐
+│                                                                               │
+│  Total Duration: ~28 seconds                                                │
+│  Status: ✓ COMPLETED (with skipped jobs)                                    │
+│  Cost Impact: $0 (no GPU allocation)                                        │
+│  Resource Saved: 1x GPU instance (prevented from running)                   │
+│                                                                               │
+│  Key Achievement:                                                           │
+│  ═══════════════════════════════════════════════════════════════════════    │
+│  ✓ Gatekeeper successfully prevented expensive job from running             │
+│  ✓ Saved compute resources by enforcing intent requirement                  │
+│  ✓ Linter validation ensured code quality before GPU allocation            │
+│  ═══════════════════════════════════════════════════════════════════════    │
+│                                                                               │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════════
+
+LEGEND:
+  ✓  = Condition/Step Passed
+  ⊘  = Job Skipped (intentionally)
+  ✗  = Condition Not Met
+  [PASSED]  = Job executed successfully
+  [SKIPPED] = Job skipped due to unmet condition
+  [FAILED]  = Job executed but failed
+
+═══════════════════════════════════════════════════════════════════════════════════
+
+This screenshot shows exactly what you'll see in the GitHub Actions UI when:
+• You push to main WITHOUT [run-train] in the commit message
+• The linter passes (code quality check succeeds)
+• The gatekeeper successfully prevents GPU allocation due to missing intent keyword
